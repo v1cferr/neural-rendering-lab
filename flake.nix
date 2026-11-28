@@ -13,6 +13,10 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in
     {
+      packages.${system} = {
+        coopmat-list = pkgs.callPackage ./nix/coopmat-list.nix { };
+      };
+
       # The Vulkan *driver* is deliberately NOT provided here: the loader keeps using the host's
       # ICDs from /run/opengl-driver, so nothing in this lab replaces the system graphics stack.
       devShells.${system}.default = pkgs.mkShell {
