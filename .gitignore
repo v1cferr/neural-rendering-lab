@@ -1,0 +1,30 @@
+# Third-party checkouts live here, pinned by commit in docs/upstream.md; never vendored.
+/upstream/*
+!/upstream/README.md
+
+# Neural network weights: never committed (licensing, size). See docs/legal.md.
+/models/*
+!/models/.gitkeep
+!/models/README.md
+*.safetensors
+*.onnx
+*.pth
+*.pt
+*.bin
+*.param
+nvngx_*.dll
+
+# Game captures can contain account names and UI: kept local unless explicitly curated.
+/screenshots/original/*
+/screenshots/rendered/*
+!/screenshots/**/.gitkeep
+
+# Raw benchmark captures (MangoHud CSVs, traces); summaries go to results/.
+/benchmarks/raw/
+
+# Nix / direnv / build
+result
+result-*
+.direnv/
+/work/
+__pycache__/
