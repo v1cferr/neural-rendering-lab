@@ -44,6 +44,22 @@
             exec python3 ${./scripts/summarize_run.py} "$@"
           '';
         };
+        baseline = pkgs.writeShellApplication {
+          name = "baseline";
+          runtimeInputs = [
+            sample-gpu
+            summarize-run
+            diagnose
+            pkgs.procps
+            pkgs.coreutils
+            pkgs.findutils
+            pkgs.gnugrep
+            pkgs.gnused
+            pkgs.gawk
+          ];
+          # bottles-cli is only a fallback; the dotfiles' launcher entry is used when present.
+          text = builtins.readFile ./scripts/baseline.sh;
+        };
         diagnose = pkgs.writeShellApplication {
           name = "diagnose";
           runtimeInputs = with pkgs; [
@@ -76,6 +92,11 @@
           type = "app";
           program = "${self.packages.${system}.summarize-run}/bin/summarize-run";
           meta.description = "FPS, 1%/0.1% lows and frametime percentiles from a MangoHud log (+ GPU CSV)";
+        };
+        baseline = {
+          type = "app";
+          program = "${self.packages.${system}.baseline}/bin/baseline";
+          meta.description = "One WoW session via Bottles with per-session MangoHud logging and GPU sampling";
         };
         diagnose = {
           type = "app";
