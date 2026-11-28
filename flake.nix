@@ -44,6 +44,17 @@
             exec python3 ${./scripts/summarize_run.py} "$@"
           '';
         };
+        recording-notify = pkgs.writeShellApplication {
+          name = "recording-notify";
+          runtimeInputs = with pkgs; [
+            libnotify
+            procps
+            findutils
+            gawk
+            coreutils
+          ];
+          text = builtins.readFile ./scripts/recording_notify.sh;
+        };
         baseline = pkgs.writeShellApplication {
           name = "baseline";
           runtimeInputs = [
