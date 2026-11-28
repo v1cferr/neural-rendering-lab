@@ -1,0 +1,233 @@
+{
+  "timestamp": "2026-11-28T14:02:18Z",
+  "lab_commit": "bd09d0c",
+  "system": {
+    "kernel": "7.3.5",
+    "nixos": "26.05.20261122.0dc498b (Yarara)",
+    "nixos_revision": "0dc498bfe49baeb18b0f9891e800b53bb2603193",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400 @ 2.60GHz",
+    "mem_total_kib": 16169200,
+    "mem_available_kib": 5423852,
+    "swap_total_kib": 24861688,
+    "swap_free_kib": 11589324
+  },
+  "session": {
+    "type": "wayland",
+    "hyprland": "v0.57.2",
+    "monitors": [
+      {
+        "name": "DP-1",
+        "width": 2560,
+        "height": 1440,
+        "refreshRate": 179.99899,
+        "scale": 1,
+        "vrr": true,
+        "focused": true
+      },
+      {
+        "name": "DP-2",
+        "width": 1920,
+        "height": 1080,
+        "refreshRate": 143.98100,
+        "scale": 1,
+        "vrr": true,
+        "focused": false
+      }
+    ]
+  },
+  "gpu": {
+    "pci": "0000:03:00.0",
+    "kernel_driver": "xe",
+    "vendor_id": "0x8086",
+    "device_id": "0xe20b",
+    "subsystem_vendor": "0x1849",
+    "subsystem_device": "0x6020",
+    "pcie": {
+      "speed": "16.0 GT/s PCIe",
+      "width": 8,
+      "max_speed": "16.0 GT/s PCIe",
+      "max_width": 8
+    },
+    "largest_bar_mib": 16384,
+    "resizable_bar_full_vram": true,
+    "freq": {
+      "act_mhz": 1200,
+      "cur_mhz": 1200,
+      "min_mhz": 1200,
+      "max_mhz": 2850,
+      "rp0_mhz": 2850,
+      "rpn_mhz": 400
+    },
+    "hwmon": {
+      "temp_vram_ch_4_c": 52,
+      "temp_vram_ch_5_c": 52,
+      "temp_vram_ch_6_c": 52,
+      "temp_vram_ch_7_c": 52,
+      "temp_vram_ch_8_c": 52,
+      "temp_vram_ch_9_c": 50,
+      "temp_vram_ch_10_c": 52,
+      "temp_vram_ch_11_c": 52,
+      "temp_pkg_c": 50,
+      "temp_vram_c": 54,
+      "temp_mctrl_c": 50,
+      "temp_pcie_c": 52,
+      "temp_vram_ch_0_c": 52,
+      "temp_vram_ch_1_c": 52,
+      "temp_vram_ch_2_c": 54,
+      "temp_vram_ch_3_c": 52,
+      "power_cap_w": 210,
+      "power_crit_w": 420,
+      "fan_rpm": 0
+    }
+  },
+  "vulkan": {
+    "instance_version": "1.4.341",
+    "device": "Intel(R) Arc(tm) B580 Graphics (BMG G21)",
+    "api_version": "1.4.354",
+    "driver": "Intel open-source Mesa driver",
+    "driver_info": "Mesa 26.1.8",
+    "mesa_store_path": "/nix/store/smskpmw6v5nxd25kqdhi5sjjmxgs8qaz-mesa-26.1.8",
+    "icds": [
+      "asahi_icd.x86_64.json",
+      "broadcom_icd.x86_64.json",
+      "dzn_icd.x86_64.json",
+      "freedreno_icd.x86_64.json",
+      "gfxstream_vk_icd.x86_64.json",
+      "intel_hasvk_icd.x86_64.json",
+      "intel_icd.x86_64.json",
+      "lvp_icd.x86_64.json",
+      "nouveau_icd.x86_64.json",
+      "panfrost_icd.x86_64.json",
+      "powervr_mesa_icd.x86_64.json",
+      "radeon_icd.x86_64.json",
+      "virtio_icd.x86_64.json"
+    ],
+    "heap0_bytes": 12809404416,
+    "heap0_budget_bytes": 9025093632,
+    "extensions_of_interest": [
+      "VK_EXT_external_memory_dma_buf",
+      "VK_EXT_image_drm_format_modifier",
+      "VK_EXT_mesh_shader",
+      "VK_EXT_subgroup_size_control",
+      "VK_EXT_swapchain_maintenance1",
+      "VK_KHR_acceleration_structure",
+      "VK_KHR_cooperative_matrix",
+      "VK_KHR_external_memory_fd",
+      "VK_KHR_present_wait",
+      "VK_KHR_ray_query",
+      "VK_KHR_shader_bfloat16",
+      "VK_KHR_shader_float16_int8",
+      "VK_KHR_shader_integer_dot_product",
+      "VK_KHR_timeline_semaphore",
+      "VK_NV_cooperative_matrix2"
+    ],
+    "cooperative_matrix": [
+      {
+        "M": 8,
+        "N": 16,
+        "K": 16,
+        "A": "f16",
+        "B": "f16",
+        "C": "f16",
+        "Result": "f16",
+        "saturating": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 8,
+        "N": 16,
+        "K": 16,
+        "A": "f16",
+        "B": "f16",
+        "C": "f32",
+        "Result": "f32",
+        "saturating": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 8,
+        "N": 16,
+        "K": 16,
+        "A": "bf16",
+        "B": "bf16",
+        "C": "bf16",
+        "Result": "bf16",
+        "saturating": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 8,
+        "N": 16,
+        "K": 16,
+        "A": "bf16",
+        "B": "bf16",
+        "C": "f32",
+        "Result": "f32",
+        "saturating": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 8,
+        "N": 16,
+        "K": 32,
+        "A": "s8",
+        "B": "s8",
+        "C": "s32",
+        "Result": "s32",
+        "saturating": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 8,
+        "N": 16,
+        "K": 32,
+        "A": "u8",
+        "B": "u8",
+        "C": "u32",
+        "Result": "u32",
+        "saturating": false,
+        "scope": "subgroup"
+      }
+    ]
+  },
+  "bottles": {
+    "version": "67.7",
+    "package": "/nix/store/64k0qkd74p7660ijmm9gmg9g6vg262mr-bottles-cli-67.7-bwrap",
+    "bottle": {
+      "name": "Battlenet",
+      "runner": "wine-staging-11",
+      "dxvk": "dxvk-3.1.1",
+      "vkd3d": "vkd3d-proton-3.0.1-3-074c5b6",
+      "nvapi": null,
+      "windows": "win10",
+      "params": {
+        "sync": "ntsync",
+        "mangohud": "true",
+        "vkbasalt": "false",
+        "fsr": "false",
+        "gamescope": "false"
+      }
+    }
+  },
+  "wow": {
+    "dir": "/mnt/windows/Games/World of Warcraft",
+    "flavor": "_forever_",
+    "client_build": "World of Warcraft Retail x86_64 1.60.1.71139",
+    "wine_reported": "Wine (11.12.0)",
+    "api_from_gx_log": "D3D12",
+    "gpu_info": "GpuInfo: sm:SM6, rt:None, vrs:2, bary:1, mesh:1 pull:1\r",
+    "disabled_settings": "Disabled Settings: HIGH_MEM_FEATURES\r",
+    "low_latency": "GxLowLatencyMode: None\r",
+    "config": {
+      "gxApi": null,
+      "windowed_resolution": "2518x1380",
+      "fullscreen_resolution": null,
+      "renderscale": null,
+      "graphicsQuality": "2",
+      "vsync": "1",
+      "maxFPS": null,
+      "ffxAntiAliasingMode": "0",
+      "ResampleQuality": null
+    }
+  }
+}

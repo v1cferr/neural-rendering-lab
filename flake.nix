@@ -13,8 +13,29 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in
     {
-      packages.${system} = {
+      packages.${system} = rec {
         coopmat-list = pkgs.callPackage ./nix/coopmat-list.nix { };
+        diagnose = pkgs.writeShellApplication {
+          name = "diagnose";
+          runtimeInputs = with pkgs; [
+            coopmat-list
+            vulkan-tools
+            jq
+            gawk
+            gnused
+            gnugrep
+            coreutils
+            git
+          ];
+          # bottles-cli, hyprctl and nixos-version come from the host when present: optional probes.
+          text = builtins.readFile ./scripts/diagnose.sh;
+        };
+      };
+
+      apps.${system}.diagnose = {
+        type = "app";
+        program = "${self.packages.${system}.diagnose}/bin/diagnose";
+        meta.description = "Snapshot the graphics stack (GPU, Vulkan, XMX, Bottles, WoW) as JSON";
       };
 
       # The Vulkan *driver* is deliberately NOT provided here: the loader keeps using the host's
