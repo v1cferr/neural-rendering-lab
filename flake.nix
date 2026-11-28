@@ -30,6 +30,13 @@
             exec python3 ${./scripts/bench_network.py} "$@"
           '';
         };
+        sample-gpu = pkgs.writeShellApplication {
+          name = "sample-gpu";
+          runtimeInputs = [ pkgs.python3 ];
+          text = ''
+            exec python3 ${./scripts/sample_gpu.py} "$@"
+          '';
+        };
         diagnose = pkgs.writeShellApplication {
           name = "diagnose";
           runtimeInputs = with pkgs; [
@@ -52,6 +59,11 @@
           type = "app";
           program = "${self.packages.${system}.bench-network}/bin/bench-network";
           meta.description = "Time the DLSS-NR topology on XMX with random weights (no NVIDIA files)";
+        };
+        sample-gpu = {
+          type = "app";
+          program = "${self.packages.${system}.sample-gpu}/bin/sample-gpu";
+          meta.description = "Rootless xe GPU telemetry (engine busy, VRAM, clock, power) to CSV";
         };
         diagnose = {
           type = "app";
