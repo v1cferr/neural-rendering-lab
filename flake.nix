@@ -37,6 +37,13 @@
             exec python3 ${./scripts/sample_gpu.py} "$@"
           '';
         };
+        summarize-run = pkgs.writeShellApplication {
+          name = "summarize-run";
+          runtimeInputs = [ pkgs.python3 ];
+          text = ''
+            exec python3 ${./scripts/summarize_run.py} "$@"
+          '';
+        };
         diagnose = pkgs.writeShellApplication {
           name = "diagnose";
           runtimeInputs = with pkgs; [
@@ -65,6 +72,11 @@
           program = "${self.packages.${system}.sample-gpu}/bin/sample-gpu";
           meta.description = "Rootless xe GPU telemetry (engine busy, VRAM, clock, power) to CSV";
         };
+        summarize-run = {
+          type = "app";
+          program = "${self.packages.${system}.summarize-run}/bin/summarize-run";
+          meta.description = "FPS, 1%/0.1% lows and frametime percentiles from a MangoHud log (+ GPU CSV)";
+        };
         diagnose = {
           type = "app";
           program = "${self.packages.${system}.diagnose}/bin/diagnose";
@@ -88,7 +100,12 @@
           gnumake
           pkg-config
           # Analysis
-          (python3.withPackages (ps: with ps; [ numpy pillow ]))
+          (python3.withPackages (
+            ps: with ps; [
+              numpy
+              pillow
+            ]
+          ))
           jq
           pciutils
           intel-gpu-tools
