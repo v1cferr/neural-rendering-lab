@@ -10,11 +10,11 @@ WoW Forever as the target. State and plan: `README.md`, `ROADMAP.md`; facts: `do
 ## Hard rules
 
 - **Weights**: never include, download, extract or automate extraction of NVIDIA-derived weights
-  (`nvngx_dlssnr.dll`, `dlssnr-*.safetensors`). The owner has not authorized it
+  (`nvngx_dlssnr.dll`, `dlssnr-*.safetensors`). The owner decided against them on 2026-11-28
   (`docs/legal.md`). Cost measurements use random weights (`nix run .#bench-network`).
 - **The game**: nothing runs inside, or modifies, the WoW client, its folder or its memory.
   Live experiments go out of process first (`docs/legal.md`, integration classes A-B). An
-  in-process Vulkan layer needs the owner's explicit approval.
+  in-process Vulkan layer was not authorized (2026-11-28).
 - **The host**: no global installs, no `sudo`, no `nixos-rebuild`, no changes to the host's
   Mesa or Bottles settings. The lab uses the host ICDs; nixpkgs stays locked to the host's
   revision (`nixos-version --revision`).
@@ -25,6 +25,10 @@ WoW Forever as the target. State and plan: `README.md`, `ROADMAP.md`; facts: `do
   extrapolate a measurement into a claim.
 
 ## Measuring
+
+- Before a game session: `signalsift.service` (user unit) spawns `llama-server` fully on the
+  GPU (3.4 GiB VRAM, compute engine ~90 % busy). Stop it for the session
+  (`systemctl --user stop signalsift.service`) and say so in the results.
 
 - Before timing: `ps -eo pcpu,comm --sort=-pcpu | head` (Steam's fossilize and browsers skew
   results), and note swap use. Run at least two processes and quote a band.
