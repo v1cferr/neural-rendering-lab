@@ -118,7 +118,7 @@ def main():
 
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    cols = (["t_s", "pids", "clients"] + [f"busy_{e}_pct" for e in ENGINES]
+    cols = (["t_s", "unix_s", "pids", "clients"] + [f"busy_{e}_pct" for e in ENGINES]
             + ["vram_resident_mib", "act_mhz", "cur_mhz", "card_power_w",
                "temp_pkg_c", "temp_vram_c", "fan_rpm"])
     prev, prev_e, t0 = None, None, time.monotonic()
@@ -145,7 +145,7 @@ def main():
                 power = None
                 if energy is not None and prev_e is not None:
                     power = round((energy - prev_e[0]) / 1e6 / (tick - prev_e[1]), 1)
-                w.writerow([round(tick - t0, 3), " ".join(map(str, pids)), len(stats)]
+                w.writerow([round(tick - t0, 3), round(time.time(), 3), " ".join(map(str, pids)), len(stats)]
                            + [busy.get(e) for e in ENGINES]
                            + [round(sum(c["vram"] for c in stats.values()) / 2**20, 1),
                               read_int(freq / "act_freq"), read_int(freq / "cur_freq"), power,
