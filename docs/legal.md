@@ -19,7 +19,9 @@ safe to publish.
 - The project brief says: *"before using neural weights, confirm that obtaining and using them
   is authorized; do not extract proprietary weights without authorization."*
 
-**Status: blocked pending the owner's decision.** Until then the lab:
+**Decision (owner, 2026-11-28): not used.** The owner accepted the recommendation: no
+NVIDIA-derived weights. Screenshots go through freely licensed models instead, labelled as
+what they are. The lab therefore:
 
 - does not include, download, extract or automate extraction of these weights;
 - measures the network's *cost* with random weights of the same shapes. The shape table
@@ -28,7 +30,7 @@ safe to publish.
 - keeps `.gitignore` rules for `*.safetensors`, `*.bin`, `nvngx_*.dll` and `models/`, so a
   local copy can never be committed by accident.
 
-If the owner decides to proceed on their own machine, they would need to supply a DLL from a
+Should the owner revisit this, they would need to supply a DLL from a
 game they own (Hogwarts Legacy with its DLSS 5 update, or NBA 2K27; version 310.9.16 or later
 contains both networks) and run upstream's documented script themselves. The lab would then
 consume `dlssnr-logical.safetensors` from a path outside the repository, and must still never
@@ -60,8 +62,10 @@ Notes:
   in-process. Class C is therefore technically the same as tooling already in use. But it is
   a *visual-modifying* layer, and that is the owner's call to make for an online account, not
   the lab's.
-- Nothing in the lab has run against the game client. Phase 3 starts on an offline Vulkan
-  application.
+- **Decision (owner, 2026-11-28):** the live path stays out of process (classes A-B). Class C
+  is not authorized. Phase 3 starts on an offline Vulkan application.
+- The baseline (Phase 1) runs the unmodified game with MangoHud, which the bottle already
+  enables. It only changes MangoHud's log folder through the environment, for that session.
 - Blizzard's current terms of use should be read by the owner before any live test. The lab
   makes no claim about whether a given tool is tolerated.
 
