@@ -1,0 +1,237 @@
+{
+  "kind": "network-cost-random-weights",
+  "timestamp": "2026-11-28T14:06:59+00:00",
+  "lab_commit": "4d505105a2f7aa97009383e7288a83b0e59dbae4",
+  "upstream": {
+    "dlss-nr-on-intel": "f87f19977609743cf7435847a7e6d9fdd3aa1f2e",
+    "mlx-dlss": "06a3e11a8b68817127406ace5c764463543f699b"
+  },
+  "device": "Intel(R) Arc(tm) B580 Graphics (BMG G21)",
+  "driver": "Mesa 26.1.8",
+  "kernel": "7.3.5",
+  "weights": "random (shapes from MLX-DLSS weight_spec.json); no NVIDIA data",
+  "output": [
+    2560,
+    1440
+  ],
+  "frames": 30,
+  "warm": 8,
+  "timing": "median GPU time of the network's captured graph (upstream measure())",
+  "busy_processes_at_start": [],
+  "notes": [
+    "network time only: the game's frame, capture, pre/post passes and composition come on top",
+    "power is the card average over the whole case incl. warm-up and host gaps"
+  ],
+  "results": [
+    {
+      "scale": 0.25,
+      "frame": [
+        640,
+        360
+      ],
+      "field": [
+        640,
+        384
+      ],
+      "network": "B",
+      "network_ms_median": 9.143,
+      "network_fps_ceiling": 109.4,
+      "card_avg_power_w_during_case": 80.7,
+      "card_energy_per_frame_j_estimate": 0.738,
+      "act_mhz_before_after": [
+        0,
+        0
+      ],
+      "pkg_temp_c_after": 49.0
+    },
+    {
+      "scale": 0.4,
+      "frame": [
+        1024,
+        576
+      ],
+      "field": [
+        1024,
+        576
+      ],
+      "network": "B",
+      "network_ms_median": 15.388,
+      "network_fps_ceiling": 65.0,
+      "card_avg_power_w_during_case": 85.9,
+      "card_energy_per_frame_j_estimate": 1.322,
+      "act_mhz_before_after": [
+        0,
+        0
+      ],
+      "pkg_temp_c_after": 50.0
+    },
+    {
+      "scale": 0.5,
+      "frame": [
+        1280,
+        720
+      ],
+      "field": [
+        1344,
+        768
+      ],
+      "network": "B",
+      "network_ms_median": 25.944,
+      "network_fps_ceiling": 38.5,
+      "card_avg_power_w_during_case": 88.4,
+      "card_energy_per_frame_j_estimate": 2.293,
+      "act_mhz_before_after": [
+        0,
+        2850
+      ],
+      "pkg_temp_c_after": 51.0
+    },
+    {
+      "scale": 0.75,
+      "frame": [
+        1920,
+        1080
+      ],
+      "field": [
+        1920,
+        1152
+      ],
+      "network": "B",
+      "network_ms_median": 52.424,
+      "network_fps_ceiling": 19.1,
+      "card_avg_power_w_during_case": 88.0,
+      "card_energy_per_frame_j_estimate": 4.614,
+      "act_mhz_before_after": [
+        2850,
+        0
+      ],
+      "pkg_temp_c_after": 51.0
+    },
+    {
+      "scale": 1.0,
+      "frame": [
+        2560,
+        1440
+      ],
+      "field": [
+        2560,
+        1472
+      ],
+      "network": "B",
+      "network_ms_median": 87.184,
+      "network_fps_ceiling": 11.5,
+      "card_avg_power_w_during_case": 84.7,
+      "card_energy_per_frame_j_estimate": 7.383,
+      "act_mhz_before_after": [
+        0,
+        0
+      ],
+      "pkg_temp_c_after": 53.0
+    },
+    {
+      "scale": 0.25,
+      "frame": [
+        640,
+        360
+      ],
+      "field": [
+        640,
+        384
+      ],
+      "network": "A",
+      "network_ms_median": 14.882,
+      "network_fps_ceiling": 67.2,
+      "card_avg_power_w_during_case": 86.0,
+      "card_energy_per_frame_j_estimate": 1.28,
+      "act_mhz_before_after": [
+        1550,
+        2850
+      ],
+      "pkg_temp_c_after": 53.0
+    },
+    {
+      "scale": 0.4,
+      "frame": [
+        1024,
+        576
+      ],
+      "field": [
+        1024,
+        576
+      ],
+      "network": "A",
+      "network_ms_median": 29.017,
+      "network_fps_ceiling": 34.5,
+      "card_avg_power_w_during_case": 93.5,
+      "card_energy_per_frame_j_estimate": 2.712,
+      "act_mhz_before_after": [
+        0,
+        0
+      ],
+      "pkg_temp_c_after": 54.0
+    },
+    {
+      "scale": 0.5,
+      "frame": [
+        1280,
+        720
+      ],
+      "field": [
+        1344,
+        768
+      ],
+      "network": "A",
+      "network_ms_median": 48.87,
+      "network_fps_ceiling": 20.5,
+      "card_avg_power_w_during_case": 98.4,
+      "card_energy_per_frame_j_estimate": 4.81,
+      "act_mhz_before_after": [
+        0,
+        0
+      ],
+      "pkg_temp_c_after": 55.0
+    },
+    {
+      "scale": 0.75,
+      "frame": [
+        1920,
+        1080
+      ],
+      "field": [
+        1920,
+        1152
+      ],
+      "network": "A",
+      "network_ms_median": 91.339,
+      "network_fps_ceiling": 10.9,
+      "card_avg_power_w_during_case": 98.2,
+      "card_energy_per_frame_j_estimate": 8.968,
+      "act_mhz_before_after": [
+        0,
+        2850
+      ],
+      "pkg_temp_c_after": 54.0
+    },
+    {
+      "scale": 1.0,
+      "frame": [
+        2560,
+        1440
+      ],
+      "field": [
+        2560,
+        1472
+      ],
+      "network": "A",
+      "network_ms_median": 155.764,
+      "network_fps_ceiling": 6.4,
+      "card_avg_power_w_during_case": 97.7,
+      "card_energy_per_frame_j_estimate": 15.213,
+      "act_mhz_before_after": [
+        2850,
+        0
+      ],
+      "pkg_temp_c_after": 54.0
+    }
+  ]
+}
