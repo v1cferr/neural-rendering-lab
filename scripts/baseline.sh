@@ -123,7 +123,9 @@ follow_game() {
 
   sample-gpu --match 'Wow\.exe' --hz "$HZ" --out "$RAW/gpu.csv" &
   SAMPLER=$!
-  trap 'kill "$SAMPLER" 2>/dev/null || true' EXIT
+  recording-notify "$RAW" --scenarios "$SCENARIOS" --min-seconds "$MIN_S" >"$RAW/recordings.log" 2>&1 &
+  NOTIFIER=$!
+  trap 'kill "$SAMPLER" "$NOTIFIER" 2>/dev/null || true' EXIT
 
   IFS=, read -r -a LABELS <<<"$SCENARIOS"
   log "Wow.exe is up. For each scenario, in this order: ${LABELS[*]}"
@@ -131,7 +133,7 @@ follow_game() {
   log "Quit the game when done; this script waits for it."
   while pgrep -f 'Wow\.exe' >/dev/null; do sleep 2; done
   kill "$SAMPLER" 2>/dev/null || true
-  wait "$SAMPLER" 2>/dev/null || true
+  wait "$SAMPLER" "$NOTIFIER" 2>/dev/null || true
   # WoW writes Config.wtf on exit, so this copy holds the settings the recordings actually used.
   snapshot_cfg "$RAW/config-wtf-graphics-after.txt"
 }

@@ -60,6 +60,7 @@
           runtimeInputs = [
             sample-gpu
             summarize-run
+            recording-notify
             diagnose
             pkgs.procps
             pkgs.coreutils
