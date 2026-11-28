@@ -28,6 +28,7 @@ import datetime as dt
 import json
 import math
 import pathlib
+import re
 import statistics
 import sys
 
@@ -92,11 +93,24 @@ def col(frames, name):
     return out
 
 
-def summarize_gpu(path: pathlib.Path):
+def recording_window(path: pathlib.Path, duration_s: float):
+    """(start, end) in unix seconds from MangoHud's `<app>_YYYY-MM-DD_HH-MM-SS.csv` (local time)."""
+    m = re.search(r"_(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})\.csv$", path.name)
+    if not m:
+        return None
+    start = dt.datetime.strptime(m.group(1), "%Y-%m-%d_%H-%M-%S").timestamp()  # naive = local
+    return start, start + duration_s
+
+
+def summarize_gpu(path: pathlib.Path, window=None):
     with path.open(newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if r.get("clients") not in (None, "", "0")]
+    if window and rows and "unix_s" in rows[0]:
+        lo, hi = window
+        rows = [r for r in rows if lo <= float(r["unix_s"]) <= hi]
     if not rows:
-        return {"samples": 0, "note": "no sample had a GPU client of the matched process"}
+        return {"samples": 0, "note": "no sample had a GPU client of the matched process"
+                + (" inside the recording's window" if window else "")}
 
     def stats(key):
         vals = [float(r[key]) for r in rows if r.get(key) not in (None, "", "None")]
@@ -160,7 +174,10 @@ def main():
         "swap_gib_mean": r(statistics.fmean(col(frames, "swap_used")) if col(frames, "swap_used") else None),
     }
     if args.gpu:
-        g = summarize_gpu(args.gpu)
+        # the window spans every logged frame, warm-up included, so it matches the file's clock
+        window = recording_window(args.mangohud, sum(ft_all) / 1000)
+        g = summarize_gpu(args.gpu, window)
+        g["window_unix_s"] = None if window is None else [round(window[0], 1), round(window[1], 1)]
         result["gpu"] = g
         rcs = (g.get("busy_rcs_pct") or {}).get("mean")
         result["gpu_bound_heuristic"] = None if rcs is None else rcs >= 90
