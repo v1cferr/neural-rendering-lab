@@ -38,6 +38,9 @@ nix flake check
 nix run .#diagnose          # environment snapshot -> results/environment/*.json
 nix run .#bench-network     # XMX cost of the DLSS-NR topology with random weights -> results/network/*.json
 nix build .#coopmat-list    # list cooperative-matrix shapes per Vulkan device
+nix run .#baseline          # one WoW session via Bottles: MangoHud + GPU sampling, summarized per scenario
+nix run .#sample-gpu -- --match 'Wow\.exe' --out gpu.csv   # rootless xe telemetry
+nix run .#summarize-run -- --mangohud LOG.csv --gpu gpu.csv --out results/baseline/
 ```
 
 `nix run .#render`, `.#benchmark` and `.#launch` are planned. Each one lands only when its
