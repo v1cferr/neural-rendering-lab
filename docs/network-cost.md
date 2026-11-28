@@ -23,9 +23,13 @@ between them. The field is the network's input size after the vendor's padding r
 
 - Network B (310.9.16's small model, 31 blocks) costs 0.52-0.59x network A (71 blocks).
   Upstream reports the same ratio.
-- Card power during a case is 80-88 W with B and 84-100 W with A. The 210 W cap is never
-  reached, and the package stayed at or below 55 °C. Each case's average includes warm-up and
-  host gaps.
+- Card power averaged over a case is 80-88 W with B and 84-100 W with A. Those averages are
+  diluted by host gaps. `nix run .#sample-gpu` at 5 Hz during network A at full size reads
+  **up to about 155 W at 2850 MHz** while the network runs, and 65-90 W in the gaps.
+  The 210 W cap is not reached, and the package stays at or below 59 °C.
+- The network's work lands on the **render engine (rcs)**, not the compute engine (ccs). In
+  a game it therefore queues behind, and competes with, the game's own rendering. It does not
+  overlap with it.
 - The "ceiling" is the network alone. It does **not** include the game's own frame, frame
   capture, pre-processing, composition, or the gaps between submissions. Upstream measured
   about 3 ms of those image passes on a B580 (reported, issue #51).
