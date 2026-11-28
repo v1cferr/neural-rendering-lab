@@ -43,9 +43,12 @@ def find_card():
 
 
 def read_int(path):
+    """A sensor read; any failure is one empty cell, never the end of a run. The xe hwmon
+    files raised mid-read during a game session (inside the text decode), so OSError and
+    ValueError alone were not enough."""
     try:
-        return int(pathlib.Path(path).read_text().strip())
-    except (OSError, ValueError):
+        return int(pathlib.Path(path).read_bytes().decode("ascii", "replace").strip())
+    except Exception:  # noqa: BLE001 - deliberate: telemetry must outlive a bad read
         return None
 
 
