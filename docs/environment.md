@@ -96,6 +96,31 @@ WoW Forever (D3D12, SM6)
     -> Arc B580 (Xe2, 20 Xe-cores, XMX)
 ```
 
+### How the game is launched
+
+WoW runs in the `Battlenet` bottle (the directory; Bottles shows the name `Battle.net`).
+Its programs, launcher entries and links are declared in the dotfiles
+(`modules/home/apps/bottles.nix`, `docs/notes/apps/bottles.md`):
+
+```text
+bottles-world-of-warcraft.desktop
+    -> bottles-launch world-of-warcraft            (a store path, not on $PATH)
+    -> bottles-cli run -b Battle.net -p "World of Warcraft"
+    -> World of Warcraft Launcher.exe --productcode=wowf   (program entry: vkd3d true)
+    -> Battle.net -> _forever_/Wow.exe
+```
+
+The bottle has no `Limit_System_Environment`, so Bottles copies the caller's whole
+environment into Wine (`WineEnv(os.environ.copy())` in Bottles 67.7), and its own `env.add`
+never overrides a variable that is already set. **Variables such as `MANGOHUD_CONFIG` or
+`VKD3D_*`, set on the command line, therefore reach the game for that session only, with no
+edit to `bottle.yml`.** The one catch: if Battle.net is already running, `Wow.exe` is spawned
+by it and inherits *its* environment, so the launcher must start from a closed Battle.net.
+
+The MangoHud config (version 0.8.3) comes from the dotfiles. It logs every frame
+(`log_interval=0`) into `~/.local/state/mangohud`, toggled with `Shift_L+F2`. That folder
+held no logs when probed.
+
 Two observations for later phases:
 
 1. ANV exposes `VK_KHR_ray_query` and `VK_KHR_acceleration_structure`, yet WoW reports
