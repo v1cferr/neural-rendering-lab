@@ -13,25 +13,29 @@ machine or a decision only the owner can make.
 
 ## Phase 1: Baseline (next)
 
-Telemetry, all rootless:
+Tooling (done, all rootless, nothing persistent changes):
 
-- [ ] `nix run .#sample-gpu`: GPU busy % per engine from the game's DRM `fdinfo`, plus clock,
-  card power (hwmon energy), temperatures and VRAM, at 10 Hz into CSV. This replaces
-  `intel_gpu_top`, which in this version supports i915 only (not xe), and the xe PMU, which
-  needs `perf_event_paranoid <= 0` (a system change; not requested).
-- [ ] `nix run .#benchmark -- summarize <mangohud.csv>`: FPS, 1 % and 0.1 % lows, frametime
-  mean/P95/P99, joined with the sampler's CSV, into `results/baseline/*.json`.
+- [x] `nix run .#sample-gpu`: per-engine GPU busy % from the game's DRM `fdinfo`, plus clock,
+  card power, temperatures and VRAM, into CSV. It replaces `intel_gpu_top` (i915 only here)
+  and MangoHud's GPU columns (always 0 on xe).
+- [x] `nix run .#summarize-run`: FPS, 1 % and 0.1 % lows, frametime percentiles, joined with
+  the GPU samples of the same window. MangoHud's own summary is broken on this stack.
+- [x] `nix run .#baseline`: starts WoW through the dotfiles' Bottles launcher. It passes
+  `MANGOHUD_CONFIG` for that session only, follows `Wow.exe` with the sampler, and writes one
+  summary per recording into `results/baseline/<session>/`.
 
 Game session **(owner)**:
 
+- [ ] Close Battle.net, then run `nix run .#baseline` from the lab's root.
 - [ ] In WoW, settings fixed for the whole baseline:
   - fullscreen 2560x1440, **vsync off**, no frame cap (or a fixed one, written down);
   - one graphics preset kept for all scenarios;
   - render scale 100 %.
 
   Today's config is 2518x1380 windowed with vsync on, which would hide the GPU's real cost.
-- [ ] Seven scenarios, 60 s each, the same route every time. MangoHud logging is toggled with
-  `Shift_L+F2` (already configured in the dotfiles):
+  The script records the settings in force (`config-wtf-graphics.txt`) but never edits them.
+- [ ] Seven scenarios, 60 s each, the same route every time, in this order (the order labels
+  the recordings). `Shift_L+F2` starts each recording, and it stops by itself:
   1. busy city
   2. dense forest
   3. water and reflections
