@@ -29,7 +29,9 @@ import sys
 import time
 
 LAB = pathlib.Path(__file__).resolve().parents[1]
-UP = LAB / "upstream" / "dlss-nr-on-intel"
+# NRL_UPSTREAM points at the pinned Nix build (nix run .#bench-network); the default is a local
+# checkout under upstream/, for hacking on upstream itself.
+UP = pathlib.Path(os.environ.get("NRL_UPSTREAM", LAB / "upstream" / "dlss-nr-on-intel"))
 for sub in ("src/bench", "src/ref", "src/gpu"):
     sys.path.insert(0, str(UP / sub))
 
@@ -69,7 +71,10 @@ class Card:
         return self._read(self.freq / "act_freq")
 
 
-def git_rev(path: pathlib.Path):
+def git_rev(path: pathlib.Path, pinned: str | None = None):
+    """HEAD of a checkout, or the revision a Nix build recorded in a file beside it."""
+    if pinned and (path / pinned).is_file():
+        return (path / pinned).read_text().strip()
     try:
         return subprocess.run(["git", "-C", str(path), "rev-parse", "HEAD"], capture_output=True,
                               text=True, check=True).stdout.strip()
@@ -107,7 +112,7 @@ def main():
     ap.add_argument("--networks", default="B,A")
     ap.add_argument("--frames", type=int, default=30)
     ap.add_argument("--warm", type=int, default=8)
-    ap.add_argument("--out", default=str(LAB / "results" / "network"))
+    ap.add_argument("--out", default=str(pathlib.Path.cwd() / "results" / "network"))
     args = ap.parse_args()
 
     if not (UP / "work" / "libxmx.so").is_file():
@@ -158,9 +163,11 @@ def main():
     report = {
         "kind": "network-cost-random-weights",
         "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "lab_commit": git_rev(LAB),
-        "upstream": {"dlss-nr-on-intel": git_rev(UP),
-                     "mlx-dlss": git_rev(LAB / "upstream" / "mlx-dlss")},
+        "lab_commit": git_rev(pathlib.Path.cwd()),
+        "upstream": {"dlss-nr-on-intel": git_rev(UP, "UPSTREAM_REV"),
+                     "mlx-dlss": git_rev(UP / "work" / "mlx-dlss", None) if not (UP / "MLX_DLSS_REV").is_file()
+                     else (UP / "MLX_DLSS_REV").read_text().strip(),
+                     "source": str(UP)},
         "device": device, "driver": mesa_version(), "kernel": platform.release(),
         "weights": "random (shapes from MLX-DLSS weight_spec.json); no NVIDIA data",
         "output": [out_w, out_h], "frames": args.frames, "warm": args.warm,
@@ -174,7 +181,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"network-{out_w}x{out_h}-{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%SZ}.json"
     path.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"wrote {path.relative_to(LAB)}")
+    print(f"wrote {path}")
 
 
 if __name__ == "__main__":

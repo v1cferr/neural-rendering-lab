@@ -15,6 +15,21 @@
     {
       packages.${system} = rec {
         coopmat-list = pkgs.callPackage ./nix/coopmat-list.nix { };
+        dlss-nr-runtime = pkgs.callPackage ./nix/dlss-nr-runtime.nix { };
+        bench-network = pkgs.writeShellApplication {
+          name = "bench-network";
+          runtimeInputs = [
+            (pkgs.python3.withPackages (ps: [ ps.numpy ]))
+            pkgs.vulkan-tools
+            pkgs.git
+            pkgs.procps
+          ];
+          text = ''
+            export NRL_UPSTREAM=${dlss-nr-runtime}/share/dlss-nr-on-intel
+            export LD_LIBRARY_PATH=${pkgs.vulkan-loader}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+            exec python3 ${./scripts/bench_network.py} "$@"
+          '';
+        };
         diagnose = pkgs.writeShellApplication {
           name = "diagnose";
           runtimeInputs = with pkgs; [
@@ -32,10 +47,17 @@
         };
       };
 
-      apps.${system}.diagnose = {
-        type = "app";
-        program = "${self.packages.${system}.diagnose}/bin/diagnose";
-        meta.description = "Snapshot the graphics stack (GPU, Vulkan, XMX, Bottles, WoW) as JSON";
+      apps.${system} = {
+        bench-network = {
+          type = "app";
+          program = "${self.packages.${system}.bench-network}/bin/bench-network";
+          meta.description = "Time the DLSS-NR topology on XMX with random weights (no NVIDIA files)";
+        };
+        diagnose = {
+          type = "app";
+          program = "${self.packages.${system}.diagnose}/bin/diagnose";
+          meta.description = "Snapshot the graphics stack (GPU, Vulkan, XMX, Bottles, WoW) as JSON";
+        };
       };
 
       # The Vulkan *driver* is deliberately NOT provided here: the loader keeps using the host's
